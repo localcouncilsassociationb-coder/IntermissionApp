@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F2429" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Intermission — Snag & Focus Companion. Beat mid-task movie detours with a 1-line patch, 10-minute sprint, Trailer List, and Noble Quran daily anchors." />
+  <title>Intermission — Snag &amp; Focus Companion</title>
+
+  <!-- Inline SVG Favicon for GitHub Pages / PWA feel -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2429'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23E5A93C' stroke-width='2' stroke-opacity='0.6'/%3E%3Crect x='22' y='19' width='6' height='26' rx='2' fill='%23E5A93C'/%3E%3Crect x='36' y='19' width='6' height='26' rx='2' fill='%23F4EFE6'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Cinema), Inter (UI), Amiri (Arabic Quranic Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #0F2429;
+      --bg-center: #16333A;
+      --bg-edge: #091619;
+      --text-primary: #F4EFE6;
+      --text-secondary: #9FB8BE;
+      --text-stamp: #6F9098;
+      --accent: #E5A93C;
+      --border-hairline: #2D5660;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(circle at 50% 0%, #16333A 0%, #0F2429 48%, #091619 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .font-cinema {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      line-height: 2;
+    }
+
+    .surface-card {
+      background: rgba(15, 36, 41, 0.72);
+      border: 1px solid rgba(45, 86, 96, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .surface-elevated {
+      background: rgba(9, 22, 25, 0.65);
+      border: 1px solid rgba(45, 86, 96, 0.65);
+    }
+
+    .input-cinema {
+      background: rgba(9, 22, 25, 0.75);
+      border: 1px solid #2D5660;
+      color: #F4EFE6;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-cinema::placeholder {
+      color: #6F9098;
+    }
+
+    .input-cinema:focus {
+      outline: none;
+      border-color: #E5A93C;
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.16);
+    }
+
+    .tab-btn {
+      position: relative;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: #F4EFE6;
+      background: rgba(229, 169, 60, 0.12);
+      border-color: rgba(229, 169, 60, 0.55);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.24s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #091619;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2D5660;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6F9098;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E5A93C]/30 selection:text-[#F4EFE6]">
+
+  <!-- Main App Shell -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 pb-24 sm:pb-12">
+
+    <!-- Top Brand & Status Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#2D5660]/70">
+      <div class="flex items-center gap-3.5">
+        <!-- Minimal Intermission Icon -->
+        <div class="w-10 h-10 rounded-xl bg-[#091619] border border-[#2D5660] flex items-center justify-center shrink-0 shadow-inner">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-5 rounded-full bg-[#E5A93C]"></span>
+            <span class="w-1.5 h-5 rounded-full bg-[#F4EFE6]"></span>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-cinema text-xl sm:text-2xl font-semibold tracking-wide text-[#F4EFE6] leading-tight">
+            Intermission
+          </h1>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#9FB8BE]">
+            Snag &amp; Focus Companion
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Work Window Status Badge -->
+      <div id="globalStatusBadge" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border text-[11px] font-semibold uppercase tracking-[0.14em] self-start sm:self-auto transition-all duration-300">
+        <span id="globalStatusDot" class="w-2 h-2 rounded-full"></span>
+        <span id="globalStatusText">WORK WINDOW OPEN — CINEMA LOCKED</span>
+      </div>
+    </header>
+
+    <!-- Daily Anchor Bar: Rotating Noble Quran Ayah -->
+    <section class="surface-card rounded-2xl p-4 sm:p-5 mt-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1 h-full bg-[#E5A93C]/80"></div>
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pl-2">
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E5A93C]">
+              Daily Anchor • Noble Quran
+            </span>
+            <span id="ayahRef" class="text-[10px] uppercase tracking-[0.18em] text-[#6F9098] px-2 py-0.5 rounded border border-[#2D5660]/70 bg-[#091619]/60">
+              Surah Al-Inshirah 94:7-8
+            </span>
+          </div>
+          <p id="ayahArabic" dir="rtl" class="font-arabic text-xl sm:text-2xl text-[#F4EFE6] mb-2 leading-loose">
+            فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب
+          </p>
+          <p id="ayahTranslation" class="text-sm text-[#9FB8BE] leading-relaxed italic">
+            "So when you have finished (from your occupation), then stand up for Allah's worship (i.e. stand up for prayer). And to your Lord (Alone) turn (all your intentions and hopes and) your invocations."
+          </p>
+          <p class="text-[10px] text-[#6F9098] mt-1.5 tracking-wide">
+            Translation: The Noble Quran (Muhsin Khan &amp; Taqi-ud-Din al-Hilali)
+          </p>
+        </div>
+
+        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+          <button
+            id="nextAyahBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[#2D5660] bg-[#091619]/80 text-[#F4EFE6] hover:border-[#E5A93C] hover:text-[#E5A93C] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Next Ayah &#x21BB;
+          </button>
+          <span id="ayahCounter" class="text-[11px] text-[#6F9098] tracking-widest">
+            1 / 5
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="mt-6 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Main Tabs">
+      <button type="button" data-tab="snag" class="tab-btn active px-4 py-2.5 rounded-xl border border-[#2D5660]/70 bg-[#091619]/40 text-xs sm:text-sm font-medium text-[#9FB8BE] whitespace-nowrap cursor-pointer">
+        Snag Patch
+      </button>
+      <button type="button" data-tab="trailer" class="tab-btn px-4 py-2.5 rounded-xl border border-[#2D5660]/70 bg-[#091619]/40 text-xs sm:text-sm font-medium text-[#9FB8BE] whitespace-nowrap cursor-pointer">
+        Trailer List <span id="trailerCountBadge" class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-[#2D5660]/60 text-[#F4EFE6]">0</span>
+      </button>
+      <button type="button" data-tab="postcredits" class="tab-btn px-4 py-2.5 rounded-xl border border-[#2D5660]/70 bg-[#091619]/40 text-xs sm:text-sm font-medium text-[#9FB8BE] whitespace-nowrap cursor-pointer">
+        Post-Credits
+      </button>
+      <button type="button" data-tab="customize" class="tab-btn px-4 py-2.5 rounded-xl border border-[#2D5660]/70 bg-[#091619]/40 text-xs sm:text-sm font-medium text-[#9FB8BE] whitespace-nowrap cursor-pointer">
+        Customize
+      </button>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: SNAG PATCH (The 4-Step Intermission Rule Workflow)        -->
+    <!-- ================================================================ -->
+    <main class="mt-5">
+      <section id="tab-snag" class="tab-panel active space-y-5">
+
+        <!-- Rule Banner + Quick 2-Minute Intermission Timer -->
+        <div class="surface-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-[#6F9098] font-semibold">The Rule</span>
+            <h2 id="ruleHeadlineDisplay" class="font-cinema text-xl sm:text-2xl text-[#F4EFE6] font-medium">
+              No full feature until the snag has a 1-line patch.
+            </h2>
+            <p class="text-xs sm:text-sm text-[#9FB8BE]">
+              Allowed a quick intermission to stand up, breathe, or stare at a wall—never to press play.
+            </p>
+          </div>
+
+          <!-- Intermission Timer Pill -->
+          <div class="surface-elevated rounded-xl p-3.5 flex items-center gap-4 shrink-0 self-start md:self-auto">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-[#6F9098]">Intermission</p>
+              <p id="intermissionDisplay" class="font-mono text-2xl font-semibold text-[#E5A93C] tabular-nums">02:00</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="intermissionStartBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[#E5A93C] text-[#091619] hover:bg-[#efb955] transition-colors cursor-pointer">
+                Start
+              </button>
+              <button id="intermissionResetBtn" type="button" class="px-2.5 py-2 rounded-lg text-xs font-medium border border-[#2D5660] text-[#9FB8BE] hover:text-[#F4EFE6] hover:border-[#6F9098] transition-colors cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Steps 1 & 2 Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- STEP 1: Name the gap in plain ink (60s) -->
+          <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5A93C]">Step 1 • 60 Seconds</span>
+                <span class="text-[10px] uppercase tracking-[0.15em] text-[#6F9098]">Plain Ink</span>
+              </div>
+              <h3 class="text-base font-semibold text-[#F4EFE6] mb-1">Name the gap in plain ink</h3>
+              <p class="text-xs text-[#9FB8BE] mb-4">Don't re-plan the whole project—that's just another stall.</p>
+
+              <form id="patchForm" class="space-y-3">
+                <div>
+                  <label for="missingInput" class="block text-[11px] uppercase tracking-wider text-[#9FB8BE] mb-1">Missing:</label>
+                  <input id="missingInput" type="text" placeholder="e.g., Auth callback edge case for mobile" class="input-cinema w-full rounded-xl px-3.5 py-2.5 text-sm" required />
+                </div>
+                <div>
+                  <label for="nextMoveInput" class="block text-[11px] uppercase tracking-wider text-[#9FB8BE] mb-1">So next move is (smallest action):</label>
+                  <input id="nextMoveInput" type="text" placeholder="e.g., Log the redirect URL and write 1 fallback check" class="input-cinema w-full rounded-xl px-3.5 py-2.5 text-sm" required />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-semibold uppercase tracking-[0.14em] border border-[#E5A93C]/70 bg-[#E5A93C]/10 text-[#E5A93C] hover:bg-[#E5A93C] hover:text-[#091619] transition-all cursor-pointer">
+                  Save 1-Line Patch to Log
+                </button>
+              </form>
+            </div>
+
+            <!-- Live formatted preview -->
+            <div class="mt-4 pt-3 border-t border-[#2D5660]/50">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#6F9098] mb-1">Live 1-Line Patch</p>
+              <p id="livePatchPreview" class="text-xs text-[#F4EFE6] italic">
+                "Missing: [exact thing], so next move is [smallest action]."
+              </p>
+            </div>
+          </div>
+
+          <!-- STEP 2: Quarantine the "ample time" lie (30s) -->
+          <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5A93C]">Step 2 • 30 Seconds</span>
+                <span class="text-[10px] uppercase tracking-[0.15em] text-[#6F9098]">Reality Check</span>
+              </div>
+              <h3 class="text-base font-semibold text-[#F4EFE6] mb-1">Quarantine the "ample time" lie</h3>
+              <p class="text-xs text-[#9FB8BE] mb-4">Clutch speed only works if you actually start the sprint.</p>
+
+              <!-- Real Clock & Target Time -->
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="surface-elevated rounded-xl p-3 text-center">
+                  <p class="text-[10px] uppercase tracking-[0.16em] text-[#6F9098]">Real Clock Now</p>
+                  <p id="liveClockNow" class="font-mono text-lg sm:text-xl font-semibold text-[#F4EFE6] mt-0.5 tabular-nums">--:--</p>
+                </div>
+                <div class="surface-elevated rounded-xl p-3 text-center border-[#E5A93C]/35">
+                  <p class="text-[10px] uppercase tracking-[0.16em] text-[#E5A93C]">In <span id="quarantineMinsLabel">15</span> Mins</p>
+                  <p id="liveClockTarget" class="font-mono text-lg sm:text-xl font-semibold text-[#E5A93C] mt-0.5 tabular-nums">--:--</p>
+                </div>
+              </div>
+
+              <label for="concreteOutcomeInput" class="block text-[11px] uppercase tracking-wider text-[#9FB8BE] mb-1">
+                One concrete thing finished by <span id="concreteTargetTimeInline" class="text-[#E5A93C] font-semibold">target time</span>:
+              </label>
+              <textarea id="concreteOutcomeInput" rows="3" placeholder="e.g., Drafted the fix, tested locally once, and pushed the commit." class="input-cinema w-full rounded-xl px-3.5 py-2.5 text-sm resize-none"></textarea>
+            </div>
+
+            <p class="mt-3 text-[11px] text-[#6F9098]">
+              Auto-saved locally so it stays anchored if you reload.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 3: 10-Minute Patch Sprint Timer -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col md:
